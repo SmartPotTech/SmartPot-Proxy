@@ -14,10 +14,7 @@ async def fetch_data_from_api(url: str, payload: dict, headers: dict = None):
 async def login_api(email: str, password: str) -> httpx.Response:
     """Realiza la autenticación en la API externa y obtiene un JWT."""
     auth_url = f"{API_URL}auth/login"
-    auth_payload = {
-        "email": email,
-        "password": password
-    }
+    auth_payload = {"email": email, "password": password}
 
     response = await fetch_data_from_api(auth_url, auth_payload)
     return response
@@ -32,17 +29,14 @@ async def create_record_api(jwt_token: str, record_data: dict) -> httpx.Response
         "temperature": str(record_data["temperature"]),
         "ph": str(record_data["ph"]),
         "tds": str(record_data["tds"]),
-        "humidity": str(record_data["humidity_air"])
+        "humidity": str(record_data["humidity_air"]),
     }
 
-    data = {
-        "measures": measures,
-        "crop": record_data["crop_id"]
-    }
+    data = {"measures": measures, "crop": record_data["crop_id"]}
 
     headers = {
-        'Content-Type': 'application/json',
-        'Authorization': f'{SECURITY_SCHEME_NAME} {jwt_token}'
+        "Content-Type": "application/json",
+        "Authorization": f"{SECURITY_SCHEME_NAME} {jwt_token}",
     }
 
     record_url = f"{API_URL}Records/Create"
